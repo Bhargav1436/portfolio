@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fdf8f3;
+  --bg-deep: #f5ede0;
+  --surface: #ffffff;
+  --surface-alt: #fdf8f3;
+  --surface-hover: #faf3eb;
+  --border: rgba(45, 26, 10, 0.10);
+  --border-strong: rgba(45, 26, 10, 0.20);
+  --text-primary: #1a0f05;
+  --text-secondary: #5c4033;
+  --text-muted: #9c7b6a;
+  --accent-teal: #b84b00;
+  --accent-teal-fill: #e8481d;
+  --accent-teal-soft: rgba(232, 72, 29, 0.10);
+  --accent-gold: #7c3000;
+  --accent-gold-fill: #f97316;
+  --accent-gold-soft: rgba(249, 115, 22, 0.10);
+  --ink-solid: #2d1a0a;
+  --shadow-color: 25 60% 12%;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-brand: #e8481d;
+  --color-brand-deep: #c93a15;
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-teal: var(--accent-teal);
+  --color-teal-fill: var(--accent-teal-fill);
+  --color-teal-soft: var(--accent-teal-soft);
+  --color-gold: var(--accent-gold);
+  --color-gold-fill: var(--accent-gold-fill);
+  --color-gold-soft: var(--accent-gold-soft);
+  --color-ink: var(--ink-solid);
+  --font-heading: var(--font-inter);
+  --font-sans: var(--font-inter);
+}
+
+* { border-color: var(--border); }
+
+html { scroll-behavior: smooth; }
+
+section[id], footer[id] { scroll-margin-top: 5.5rem; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection { background: #e8481d; color: #fff; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(232,72,29,0.3); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(232,72,29,0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-tabular { font-variant-numeric: tabular-nums; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.20); }
+  50%       { box-shadow: 0 0 0 6px rgba(34,197,94,0.08); }
+}
